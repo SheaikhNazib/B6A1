@@ -1,0 +1,143 @@
+function formatValue(value: any) {
+    if (typeof value === 'string') {
+        return `"${value.toUpperCase}"`;
+    }
+    else if (typeof value === 'number') {
+        return `${value * 10}`;
+    }
+    else if (typeof value === 'boolean') {
+        return value == true ? 'false' : 'true';
+    }
+}
+
+
+
+
+
+function getLength(value: any){
+    if (typeof value === 'string') {
+        return value.length;
+    }
+    else if (Array.isArray(value)) {
+        return value.length;
+    }
+}
+
+
+
+
+class Person {
+    public constructor(public name: string, public age: number) {}
+
+    public getDetails(): string {
+        return `Name: ${this.name}, Age: ${this.age}`;
+    }
+}
+
+
+
+
+
+interface Item {
+  title: string;
+  rating: number;
+}
+
+function filterByRating(items: Item[]): Item[] {
+  return items.filter(item => item.rating >= 4);
+}
+
+
+
+
+
+
+interface User {
+  id: number;
+  name: string;
+  email: string;
+  isActive: boolean;
+}
+
+function filterActiveUsers(users: User[]): User[] {
+  return users.filter(user => user.isActive === true);
+}
+
+
+
+
+
+
+interface Book {
+  title: string;
+  author: string;
+  publishedYear: number;
+  isAvailable: boolean;
+}
+
+function printBookDetails(book: Book): void {
+  const availability = book.isAvailable ? "Yes" : "No";
+  console.log(
+    `Title: ${book.title}, Author: ${book.author}, Published: ${book.publishedYear}, Available: ${availability}`
+  );
+}
+
+
+
+
+
+
+function getUniqueValues<T>(arr1: T[], arr2: T[]): T[] {
+  const result: T[] = [];
+  
+  function addUniqueValues(sourceArray: T[]): void {
+    for (let i = 0; i < sourceArray.length; i++) {
+      const currentValue = sourceArray[i];
+      let isDuplicate = false;
+      
+      for (let j = 0; j < result.length; j++) {
+        if (result[j] === currentValue) {
+          isDuplicate = true;
+          break;
+        }
+      }
+      
+      if (!isDuplicate) {
+        result[result.length] = currentValue;
+      }
+    }
+  }
+  
+  addUniqueValues(arr1);
+  addUniqueValues(arr2);
+  
+  return result;
+}
+
+
+
+
+
+
+
+interface Product {
+  name: string;
+  price: number;
+  quantity: number;
+  discount?: number; 
+}
+
+function calculateTotalPrice(products: Product[]): number {
+  return products.reduce((total, product) => {
+    const subtotal = product.price * product.quantity;
+    
+    // Apply discount if it exists
+    if (product.discount !== undefined) {
+      const discountAmount = subtotal * (product.discount / 100);
+      return total + (subtotal - discountAmount);
+    }
+    
+    return total + subtotal;
+  }, 0);
+}
+
